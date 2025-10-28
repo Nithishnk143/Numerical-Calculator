@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 1 – Vector Space Calculator</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header>
+  <h2>Unit I – Vector Space Calculator</h2>
+</header>
+
+<form id="vectorForm">
+  <label>Enter vectors (each row = one vector, values separated by space):</label>
+  <textarea id="vectors" rows="4" placeholder="Example:\n1 2 3\n2 4 6\n3 6 9"></textarea>
+  <button type="button" onclick="analyzeVectors()">Check Dependence</button>
+</form>
+
+<div class="result-box" id="vresult"></div>
+
+<footer><a href="index.html" style="color:white;">⬅ Back to Home</a></footer>
+
+<script>
+function analyzeVectors(){
+  const text=document.getElementById("vectors").value.trim();
+  if(!text){alert("Please enter vectors!");return;}
+  const rows=text.split("\n").map(r=>r.trim().split(/\s+/).map(Number));
+  const n=rows.length, m=rows[0].length;
+  // Simple rank estimate using Gaussian elimination (pure JS)
+  let A=rows.map(r=>r.slice());
+  for(let i=0,r=0;i<m&&r<n;i++){
+    let pivot=r;for(let j=r;j<n;j++)if(Math.abs(A[j][i])>Math.abs(A[pivot][i]))pivot=j;
+    if(Math.abs(A[pivot][i])<1e-9)continue;
+    [A[pivot],A[r]]=[A[r],A[pivot]];
+    const div=A[r][i];for(let k=i;k<m;k++)A[r][k]/=div;
+    for(let j=0;j<n;j++){if(j==r)continue;const f=A[j][i];for(let k=i;k<m;k++)A[j][k]-=f*A[r][k];}
+    r++;
+  }
+  let rank=A.filter(r=>r.some(v=>Math.abs(v)>1e-9)).length;
+  let dep=(rank<n)?"Linearly Dependent":"Linearly Independent";
+  document.getElementById("vresult").textContent=
+    `Matrix (${n}×${m}) → Rank = ${rank}\n=> Vectors are ${dep}`;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 2 – Eigen Value Calculator</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header>
+  <h2>Unit II – Linear Transformation and Eigenvalues</h2>
+</header>
+
+<form id="eigForm">
+  <label>Enter a 2×2 or 3×3 Matrix (values space separated):</label>
+  <textarea id="matrix" rows="3" placeholder="Example:\n2 1\n1 2"></textarea>
+  <button type="button" onclick="calcEigen()">Compute Eigenvalues</button>
+</form>
+
+<div class="result-box" id="eresult"></div>
+
+<footer><a href="index.html" style="color:white;">⬅ Back to Home</a></footer>
+
+<script>
+function calcEigen(){
+  const t=document.getElementById("matrix").value.trim();
+  if(!t){alert("Enter matrix!");return;}
+  const A=t.split("\n").map(r=>r.trim().split(/\s+/).map(Number));
+  if(A.length!==A[0].length){alert("Enter square matrix only!");return;}
+  const n=A.length;
+  if(n===2){
+    const a=A[0][0],b=A[0][1],c=A[1][0],d=A[1][1];
+    const tr=a+d, det=a*d-b*c;
+    const disc=Math.sqrt(tr*tr-4*det);
+    const λ1=(tr+disc)/2, λ2=(tr-disc)/2;
+    document.getElementById("eresult").textContent=
+      `Characteristic Eq: λ² − (${tr})λ + (${det}) = 0\nEigenvalues: λ₁=${λ1.toFixed(3)}, λ₂=${λ2.toFixed(3)}`;
+  }else{
+    document.getElementById("eresult").textContent=
+      "Currently supports 2×2 matrices for manual calculation demo.";
+  }
+}
+</script>
+</body>
+</html>

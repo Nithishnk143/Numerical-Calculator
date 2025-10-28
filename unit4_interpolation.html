@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 4 – Interpolation & Integration</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header><h2>Unit IV – Interpolation & Integration Tool</h2></header>
+
+<form id="interpForm">
+  <label>Enter (x,y) pairs (space between x and y, newline for next pair):</label>
+  <textarea id="points" rows="4" placeholder="Example:\n1 2\n2 4\n3 8"></textarea>
+  <label>Enter x to interpolate:</label>
+  <input id="xval" type="number" placeholder="2.5">
+  <button type="button" onclick="lagrangeInterp()">Interpolate</button>
+</form>
+
+<div class="result-box" id="iresult"></div>
+
+<footer><a href="index.html" style="color:white;">⬅ Back to Home</a></footer>
+
+<script>
+function lagrangeInterp(){
+  const pts=document.getElementById("points").value.trim().split("\n").map(r=>r.trim().split(/\s+/).map(Number));
+  const x=parseFloat(document.getElementById("xval").value);
+  if(!pts.length||isNaN(x)){alert("Please enter points and x value!");return;}
+  const n=pts.length;let fx=0;
+  for(let i=0;i<n;i++){
+    let [xi,yi]=pts[i];let Li=1;
+    for(let j=0;j<n;j++){
+      if(i!==j)Li*=(x-pts[j][0])/(xi-pts[j][0]);
+    }
+    fx+=yi*Li;
+  }
+  document.getElementById("iresult").textContent=
+    `Interpolated value f(${x}) = ${fx.toFixed(4)} using Lagrange method.`;
+}
+</script>
+</body>
+</html>

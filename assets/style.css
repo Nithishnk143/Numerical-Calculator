@@ -1,0 +1,163 @@
+/* ======= GLOBAL RESET ======= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* ======= BODY ======= */
+body {
+  background: linear-gradient(135deg, #e8f0ff, #fdfdfd);
+  color: #222;
+  line-height: 1.6;
+}
+
+/* ======= HEADER ======= */
+header {
+  background: linear-gradient(90deg, #004aad, #0077ff);
+  color: #fff;
+  text-align: center;
+  padding: 2rem 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  border-bottom-left-radius: 40px;
+  border-bottom-right-radius: 40px;
+}
+
+header h1, header h2 {
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin-bottom: 0.5rem;
+}
+
+header p {
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+/* ======= CARD CONTAINER ======= */
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 2rem;
+  padding: 3rem 5%;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 15px;
+  text-align: center;
+  padding: 2rem 1rem;
+  text-decoration: none;
+  font-size: 1.1rem;
+  color: #004aad;
+  border: 2px solid transparent;
+  transition: all 0.4s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.card:hover {
+  background: linear-gradient(145deg, #004aad, #0077ff);
+  color: #fff;
+  transform: translateY(-6px);
+  border-color: #004aad;
+  box-shadow: 0 6px 14px rgba(0, 74, 173, 0.3);
+}
+
+/* ======= FORM STYLING ======= */
+form {
+  background: #fff;
+  max-width: 650px;
+  margin: 3rem auto;
+  padding: 2rem;
+  border-radius: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  border-left: 6px solid #004aad;
+}
+
+label {
+  display: block;
+  font-weight: 500;
+  margin-top: 1rem;
+  color: #004aad;
+}
+
+textarea, input {
+  width: 100%;
+  padding: 0.8rem;
+  border-radius: 10px;
+  border: 1.5px solid #ccc;
+  font-family: 'Courier New', monospace;
+  margin-top: 0.4rem;
+  transition: border 0.2s ease;
+}
+
+textarea:focus, input:focus {
+  border-color: #004aad;
+  outline: none;
+  box-shadow: 0 0 5px rgba(0,74,173,0.2);
+}
+
+/* ======= BUTTON ======= */
+button {
+  background: linear-gradient(90deg, #004aad, #0077ff);
+  color: white;
+  border: none;
+  padding: 0.9rem 1.8rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-top: 1.2rem;
+  transition: 0.3s;
+  display: block;
+  width: 100%;
+}
+
+button:hover {
+  background: linear-gradient(90deg, #003580, #005edc);
+  transform: scale(1.03);
+}
+
+/* ======= RESULT BOX ======= */
+.result-box {
+  background: #f1f6ff;
+  border-left: 5px solid #004aad;
+  padding: 1.5rem;
+  margin: 2rem auto;
+  max-width: 650px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  font-family: 'Courier New', monospace;
+  white-space: pre-wrap;
+}
+
+/* ======= FOOTER ======= */
+footer {
+  text-align: center;
+  background: #004aad;
+  color: #fff;
+  padding: 1rem 0;
+  margin-top: 3rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+}
+
+/* ======= LINKS ======= */
+a {
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ======= RESPONSIVE ======= */
+@media (max-width: 600px) {
+  header h1, header h2 {
+    font-size: 1.3rem;
+  }
+  form {
+    margin: 2rem 1rem;
+    padding: 1.2rem;
+  }
+}

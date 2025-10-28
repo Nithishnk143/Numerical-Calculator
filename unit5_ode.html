@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 5 – ODE Solver (Euler Method)</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header><h2>Unit V – ODE Solver (Euler Method)</h2></header>
+
+<form id="odeForm">
+  <label>Enter f(x,y) = </label>
+  <input id="func" placeholder="x + y">
+  <label>Enter x₀, y₀, step h, and xₙ:</label>
+  <input id="x0" type="number" step="any" placeholder="0">
+  <input id="y0" type="number" step="any" placeholder="1">
+  <input id="h" type="number" step="any" placeholder="0.1">
+  <input id="xn" type="number" step="any" placeholder="0.5">
+  <button type="button" onclick="eulerSolve()">Compute</button>
+</form>
+
+<div class="result-box" id="ores"></div>
+
+<footer><a href="index.html" style="color:white;">⬅ Back to Home</a></footer>
+
+<script>
+function eulerSolve(){
+  let f=document.getElementById("func").value;
+  let x0=parseFloat(document.getElementById("x0").value);
+  let y0=parseFloat(document.getElementById("y0").value);
+  let h=parseFloat(document.getElementById("h").value);
+  let xn=parseFloat(document.getElementById("xn").value);
+  if(!f||isNaN(x0)||isNaN(y0)||isNaN(h)||isNaN(xn)){alert("Fill all fields!");return;}
+  let res=`x\t\ty\n${x0.toFixed(3)}\t${y0.toFixed(3)}\n`;
+  while(x0<xn-1e-9){
+    let dydx=eval(f);  // simple demo, JS evaluates f(x,y)
+    y0=y0+h*dydx;
+    x0=x0+h;
+    res+=`${x0.toFixed(3)}\t${y0.toFixed(3)}\n`;
+  }
+  document.getElementById("ores").textContent=res;
+}
+</script>
+</body>
+</html>
